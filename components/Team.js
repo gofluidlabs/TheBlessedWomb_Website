@@ -16,14 +16,16 @@ import {
 
 const MEMBERS = [
   { name: "Dr. Jyoti Gupta", role: "Obstetrician & Gynaecologist", img: IMG.team1, dark: false },
-  { name: "Care Coordinator", role: "Patient Support", img: IMG.team2, dark: false },
+  { name: "Care Coordinator", role: "Patient Support", img: IMG.team2, dark: false, focus: "50% 25%" },
   {
     name: "Sonography Support",
     role: "Ultrasound & Diagnostics",
     img: IMG.team3,
     dark: true,
+    // Portrait photo: keep the head in frame when the card crops it.
+    focus: "50% 0%",
   },
-  { name: "Nursing Staff", role: "Antenatal Care", img: IMG.team4, dark: false },
+  { name: "Nursing Staff", role: "Antenatal Care", img: IMG.team4, dark: false, focus: "50% 0%" },
 ];
 
 // Same placeholder guard as the footer — see lib/seo.js socialUrl().
@@ -39,6 +41,7 @@ const COVERFLOW_ITEMS = MEMBERS.map((m) => ({
   alt: m.name,
   title: m.name,
   subtitle: m.role,
+  focus: m.focus,
 }));
 
 export default function Team() {
@@ -88,7 +91,13 @@ export default function Team() {
                   <Plus />
                 </span>
               )}
-              <SmartImage src={m.img} alt={m.name} className="team-photo" sizes="(max-width: 960px) 45vw, 260px" />
+              <SmartImage
+                src={m.img}
+                alt={m.name}
+                className="team-photo"
+                sizes="(max-width: 960px) 45vw, 260px"
+                style={m.focus ? { "--focus": m.focus } : undefined}
+              />
               <div className="team-info">
                 <h4>{m.name}</h4>
                 <span>{m.role}</span>
